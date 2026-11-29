@@ -22,7 +22,8 @@ File::File(SdFile f, const char *n) {
   // oh man you are kidding me, new() doesn't exist? Ok we do it by hand!
   _file = (SharedSdFile *)malloc(sizeof(SharedSdFile));
   if (_file) {
-    memcpy((SdFile *)_file, &f, sizeof(SdFile));
+    // memcpy, not assignment: the memory is raw, and this also copies the vptr
+    memcpy((void *)static_cast<SdFile *>(_file), &f, sizeof(SdFile));
     _file->refs = 1;
 
     strncpy(_name, n, 12);
